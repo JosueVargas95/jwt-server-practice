@@ -1,0 +1,22 @@
+services:
+  finware-db:
+    container_name: finware-db
+    image: postgres:14.1
+    environment:
+      POSTGRES_USER: finware
+      POSTGRES_PASSWORD: finware
+      POSTGRES_DB: finware_db
+      TZ: "America/Mexico_City"
+    ports:
+      - "5432:5432"
+    volumes:
+      - finware-data:/var/lib/postgresql/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U finware -d finware_db"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  finware-data:
